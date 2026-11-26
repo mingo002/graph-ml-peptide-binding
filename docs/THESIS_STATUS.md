@@ -380,6 +380,40 @@ M11 also has top-200 and top-50 global-feature retrains with permutation importa
 
 **Review note.** All of these select the best epoch on the test set. See problem 2.
 
+## June 2026: the strong-binder ceiling *(recovered from GitHub, 26 Nov)*
+
+`ceiling_models_eluate.ipynb` existed only on GitHub, never on the laptop. It is the most thesis-ready negative
+result in the whole project. Four models, each scored on the full Hamming 5-8 test set and then on the top
+slices of true wash4:
+
+| Model | Features | Train R² | Test R² | Top 25% | Top 10% | Top 5% |
+|---|--:|--:|--:|--:|--:|--:|
+| M10 CNN, aa + chemical-class embeddings | — | 0.333 | 0.207 | -2.52 | -6.12 | -9.44 |
+| M04 one-hot + 33 engineered features | 273 | 0.619 | 0.203 | -2.71 | -6.66 | -10.41 |
+| One-hot only | 240 | 0.732 | 0.156 | -3.12 | -7.66 | -12.28 |
+| One-hot + chemical class | 300 | 0.787 | 0.151 | -3.12 | -7.67 | -12.24 |
+
+Mean under-prediction on the top 5%: 0.18 to 0.21. True mean retention there is 0.585, predicted 0.37 to 0.41.
+
+**The interpretation.** Every architecture and every feature representation collapses toward the mean, and
+fails hardest on precisely the strong binders the project exists to identify. Note the inverse relation between
+train R² and extreme-value performance: the better a model fits training data, the worse it predicts the top
+5%. This is regression to the mean under a heavily skewed target, not a bug in any one model.
+
+Together with the 24 June count-quartile table (R² 0.19 at the lowest read counts, 0.42 at the highest), this
+is the core argument of the Results chapter: **wash4 is predictable in the bulk and unpredictable in the tail,
+for reasons that are a property of the assay and the label distribution rather than of the model family.**
+
+Remedies worth one experiment each: train on logit or rank-transformed wash4, weight the loss by true
+retention, or reframe as "is this peptide in the top decile?" (the July CNN classifier already reaches
+AUC 0.80 at that task, which is the same question asked in a form the data can answer).
+
+The engineered-feature list in this notebook is also worth reusing: 33 compact descriptors built around
+aromatic and cysteine chemistry (pi_density, local_polarizability_patch, CC_contact_score, terminal_WC_score,
+alpha/beta propensity, flexibility), which are exactly the "compact metal-binding features" the 6 May notes
+called for. Top importances across all one-hot models: cysteine and tryptophan positions, aromatic class.
+That corroborates the 23 June motif correlations from an independent representation.
+
 ## June 2026 *(inferred, 3-24 June)*: top-N feature selection
 
 **Task recorded:** redo the top-50 feature importance for wash4 only, then rerun RF and XGBoost with those top
@@ -558,6 +592,11 @@ table at the top of this document. **Work stopped here.**
 | wash2 / wash3 | all | negative R² | about 0 / negative | yes, as a negative result |
 
 The R² of about 0.98 from 23 March was never reproduced. Do not cite it.
+
+**The strongest finding is not in this table.** Across four unrelated models, R² on the top 5% of true wash4
+ranges from -9.4 to -12.3, with strong binders under-predicted by about 0.2. See the June ceiling section.
+Reported honestly, that is a result, not a failure: it says the tail of this assay is not learnable from
+sequence with the current labels, and it justifies reframing the task as ranking or classification.
 
 ## Problems found
 
