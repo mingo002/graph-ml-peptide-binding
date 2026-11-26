@@ -1,0 +1,35 @@
+# Large binaries and model artefacts
+*.joblib
+*.pt
+*.parquet
+*.pkl
+
+# Large generated tables (predictions, per-classifier train/test dumps)
+*_predictions.csv
+*_predictions_rowcount.csv
+*_train_data*.csv
+*_test_data*.csv
+
+# Bulk data and cache directories
+notebook_cache/
+dataset/
+binary_class_files/
+medium_vs_eluted_files/
+weak_vs_eluted_files/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep out of the repository: signed personal document.
+# If it is already on GitHub, remove it with:
+#   git rm --cached docs/Thesis_Form_DZ.pdf
+docs/Thesis_Form_DZ.pdf
