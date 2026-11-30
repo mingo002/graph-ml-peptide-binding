@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8CA3B5"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2D6FB3"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="#FFFFFF"/>
+
+  <!-- ============ PANEL 1: WET LAB ============ -->
+  <rect x="30" y="30" width="540" height="250" rx="18" fill="#FDF3E7" stroke="#F0DCC4"/>
+  <text x="300" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#8A5A2B">Wet-Lab Experiments</text>
+
+  <!-- three test tubes -->
+  <g stroke="#7C8B99" stroke-width="2.5" fill="#FFFFFF">
+    <path d="M247 108 L247 156 a8 8 0 0 0 16 0 L263 108 Z"/>
+    <path d="M292 108 L292 156 a8 8 0 0 0 16 0 L308 108 Z"/>
+    <path d="M337 108 L337 156 a8 8 0 0 0 16 0 L353 108 Z"/>
+  </g>
+  <path d="M247 132 L247 156 a8 8 0 0 0 16 0 L263 132 Z" fill="#4FA3D1"/>
+  <path d="M292 126 L292 156 a8 8 0 0 0 16 0 L308 126 Z" fill="#E8743B"/>
+  <path d="M337 138 L337 156 a8 8 0 0 0 16 0 L353 138 Z" fill="#19A979"/>
+  <g stroke="#7C8B99" stroke-width="2.5" stroke-linecap="round">
+    <line x1="243" y1="108" x2="267" y2="108"/>
+    <line x1="288" y1="108" x2="312" y2="108"/>
+    <line x1="333" y1="108" x2="357" y2="108"/>
+  </g>
+
+  <!-- cost chips -->
+  <rect x="68" y="205" width="222" height="46" rx="23" fill="#FFFFFF" stroke="#E6D3BA"/>
+  <circle cx="98" cy="228" r="13" fill="none" stroke="#8A5A2B" stroke-width="2.5"/>
+  <path d="M98 220 L98 228 L104 232" fill="none" stroke="#8A5A2B" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="121" y="235" font-size="17" font-weight="600" fill="#8A5A2B">Time-Consuming</text>
+
+  <rect x="310" y="205" width="222" height="46" rx="23" fill="#FFFFFF" stroke="#E6D3BA"/>
+  <circle cx="340" cy="228" r="13" fill="#F2B134"/>
+  <text x="340" y="234" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">€</text>
+  <text x="363" y="235" font-size="17" font-weight="600" fill="#8A5A2B">Costly</text>
+
+  <!-- ============ PANEL 2: PEPTIDE PROPERTIES ============ -->
+  <rect x="630" y="30" width="540" height="250" rx="18" fill="#EAF2FC" stroke="#CFE0F3"/>
+  <text x="900" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#24557F">Similar Peptide Properties</text>
+
+  <text x="707" y="145" text-anchor="end" font-size="13" font-weight="600" fill="#6A8CAA">Peptide A</text>
+  <text x="707" y="210" text-anchor="end" font-size="13" font-weight="600" fill="#6A8CAA">Peptide B</text>
+
+  <!-- chain A : 12 residues -->
+  <g>
+    <line x1="730" y1="140" x2="1071" y2="140" stroke="#B9CFE4" stroke-width="4"/>
+    <circle cx="730"  cy="140" r="13" fill="#E8743B"/>
+    <circle cx="761"  cy="140" r="13" fill="#3B7DD8"/>
+    <circle cx="792"  cy="140" r="13" fill="#19A979"/>
+    <circle cx="823"  cy="140" r="13" fill="#945ECF"/>
+    <circle cx="854"  cy="140" r="13" fill="#13A4B4"/>
+    <circle cx="885"  cy="140" r="13" fill="#EE6868"/>
+    <circle cx="916"  cy="140" r="13" fill="#F2B134"/>
+    <circle cx="947"  cy="140" r="13" fill="#6C8893"/>
+    <circle cx="978"  cy="140" r="13" fill="#BF399E"/>
+    <circle cx="1009" cy="140" r="13" fill="#5BC0BE"/>
+    <circle cx="1040" cy="140" r="13" fill="#8CC63F"/>
+    <circle cx="1071" cy="140" r="13" fill="#E8743B"/>
+    <text x="761" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">R</text>
+  </g>
+
+  <!-- chain B : 12 residues, position 2 substituted -->
+  <g>
+    <line x1="730" y1="205" x2="1071" y2="205" stroke="#B9CFE4" stroke-width="4"/>
+    <circle cx="730"  cy="205" r="13" fill="#E8743B"/>
+    <circle cx="761"  cy="205" r="13" fill="#3B7DD8"/>
+    <circle cx="792"  cy="205" r="13" fill="#19A979"/>
+    <circle cx="823"  cy="205" r="13" fill="#945ECF"/>
+    <circle cx="854"  cy="205" r="13" fill="#13A4B4"/>
+    <circle cx="885"  cy="205" r="13" fill="#EE6868"/>
+    <circle cx="916"  cy="205" r="13" fill="#F2B134"/>
+    <circle cx="947"  cy="205" r="13" fill="#6C8893"/>
+    <circle cx="978"  cy="205" r="13" fill="#BF399E"/>
+    <circle cx="1009" cy="205" r="13" fill="#5BC0BE"/>
+    <circle cx="1040" cy="205" r="13" fill="#8CC63F"/>
+    <circle cx="1071" cy="205" r="13" fill="#E8743B"/>
+    <text x="761" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">K</text>
+  </g>
+
+  <!-- highlight the substituted position -->
+  <circle cx="761" cy="140" r="19" fill="none" stroke="#24557F" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="761" cy="205" r="19" fill="none" stroke="#24557F" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <text x="900" y="253" text-anchor="middle" font-size="16" fill="#24557F">
+    R &#8594; K &#183; both positively charged &#183; binding behaviour preserved
+  </text>
+
+  <!-- ============ ARROWS INTO THE MODEL ============ -->
+  <path d="M300 288 Q300 332 500 352" fill="none" stroke="#8CA3B5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M900 288 Q900 332 700 352" fill="none" stroke="#8CA3B5" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1035" y="318" text-anchor="middle" font-size="16" font-style="italic" fill="#5A7D9A">Similar binding behaviour</text>
+
+  <!-- ============ MODEL BOX ============ -->
+  <rect x="430" y="332" width="340" height="62" rx="14" fill="#2D6FB3"/>
+  <text x="600" y="371" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Machine Learning Model</text>
+  <path d="M600 394 L600 424" fill="none" stroke="#2D6FB3" stroke-width="3" marker-end="url(#arrowDark)"/>
+
+  <!-- ============ PANEL 3: PIPELINE ============ -->
+  <rect x="30" y="432" width="1140" height="338" rx="18" fill="#F4F7FA" stroke="#DDE6EE"/>
+
+  <!-- stage 1 : training graph -->
+  <g stroke="#9BB3C7" stroke-width="2.5">
+    <line x1="170" y1="520" x2="235" y2="560"/>
+    <line x1="170" y1="520" x2="180" y2="600"/>
+    <line x1="235" y1="560" x2="180" y2="600"/>
+    <line x1="235" y1="560" x2="295" y2="520"/>
+    <line x1="235" y1="560" x2="290" y2="608"/>
+    <line x1="180" y1="600" x2="290" y2="608"/>
+  </g>
+  <circle cx="170" cy="520" r="17" fill="#2D6FB3"/>
+  <circle cx="235" cy="560" r="17" fill="#13A4B4"/>
+  <circle cx="180" cy="600" r="17" fill="#5BC0BE"/>
+  <circle cx="295" cy="520" r="17" fill="#945ECF"/>
+  <circle cx="290" cy="608" r="17" fill="#19A979"/>
+  <text x="230" y="672" text-anchor="middle" font-size="19" font-style="italic" font-weight="600" fill="#2D6FB3">Train on Elution Data</text>
+
+  <path d="M345 565 L470 565" fill="none" stroke="#8CA3B5" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- stage 2 : molybdenum surface -->
+  <path d="M510 600 L690 600 L650 630 L470 630 Z" fill="#C6D2DC" stroke="#A9B9C6" stroke-width="2"/>
+  <circle cx="580" cy="566" r="36" fill="#2D6FB3"/>
+  <text x="580" y="575" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Mo</text>
+  <text x="580" y="672" text-anchor="middle" font-size="19" font-style="italic" font-weight="600" fill="#2D6FB3">Predict Binding Rates</text>
+
+  <path d="M730 565 L855 565" fill="none" stroke="#8CA3B5" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- stage 3 : predicted peptide -->
+  <path d="M900 575 Q935 525 975 560 Q1015 598 1055 548" fill="none" stroke="#B9CFE4" stroke-width="4"/>
+  <circle cx="900"  cy="575" r="15" fill="#E8743B"/>
+  <circle cx="937"  cy="541" r="15" fill="#3B7DD8"/>
+  <circle cx="975"  cy="560" r="15" fill="#19A979"/>
+  <circle cx="1013" cy="586" r="15" fill="#945ECF"/>
+  <circle cx="1055" cy="548" r="15" fill="#BF399E"/>
+
+  <rect x="878" y="636" width="118" height="42" rx="21" fill="#FFFFFF" stroke="#CFE0F3"/>
+  <circle cx="906" cy="657" r="12" fill="#19A979"/>
+  <path d="M901 657 L905 661 L912 653" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="926" y="663" font-size="16" font-weight="600" fill="#2F6B4F">Faster</text>
+
+  <rect x="1006" y="636" width="158" height="42" rx="21" fill="#FFFFFF" stroke="#CFE0F3"/>
+  <circle cx="1034" cy="657" r="12" fill="#F2B134"/>
+  <text x="1034" y="663" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">€</text>
+  <text x="1054" y="663" font-size="16" font-weight="600" fill="#8A5A2B">Cost-Effective</text>
+
+  <text x="600" y="736" text-anchor="middle" font-size="16" fill="#7B8FA1">
+    Peptide&#8211;molybdenum binding predicted from sequence, without further wet-lab screening
+  </text>
+</svg>

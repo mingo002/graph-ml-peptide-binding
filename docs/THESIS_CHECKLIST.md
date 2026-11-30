@@ -21,7 +21,7 @@ secretary", so it may be due in early January. Confirm the exact date in week 1.
   - the dataset count filter (suggested: cf20_cf50);
   - that you will send a full draft on 18 January, and ask him to reserve time;
   - whether he wants the binder classification kept at all, now that the leak is known.
-- [ ] Back up code and notes with git from WSL and push. Never use `git add .` in this folder.
+- [x] Back up code and notes with git from WSL and push. Never use `git add .` in this folder.
 - [x] Leonardo access working (`LEONARDO_ACCESS.md`). Account `IscrC_DOMBO26`, 14,400 hours, valid to Aug 2027.
       Smoke test passed 25 Nov.
 - [x] Environment question closed. `thesis_env` is gone from the laptop, but `cineca-ai/4.3.0` on Leonardo has
@@ -33,20 +33,33 @@ secretary", so it may be due in early January. Confirm the exact date in week 1.
       classification is worth keeping in the thesis.
 - [ ] Write the chapter outline and agree it with your supervisor.
 
-## Week 2 (30 Nov - 6 Dec): one clean pipeline
+## Week 2 (30 Nov - 6 Dec): one clean pipeline, on Leonardo
 
-- [ ] Rebuild the dataset with the agreed count filter.
+Everything from here runs on the cluster, as scripts under `sbatch`, not as notebook cells. Tree models go on
+`lrd_all_serial`, which is unaccounted, so none of this costs budget. See `LEONARDO_ACCESS.md`.
+
+- [ ] Upload the dataset for the agreed count filter to `/leonardo_work/IscrC_DOMBO26/` via the datamover,
+      and rebuild the feature table there so the cluster holds the single authoritative copy.
 - [ ] Rebuild the split: test peptides 5+ mutations from training, plus a **fresh test set you never look at**
-      until week 7.
-- [ ] Write one cross-validation that keeps similar sequences in the same fold and does motif mining, feature
-      selection and early stopping **inside the training folds only**. Every later experiment uses this.
+      until week 7. Write both to `$WORK` once, with a fixed seed, and never regenerate them.
+- [ ] Write the pipeline as **one script** that does motif mining, feature selection and early stopping
+      **inside the training folds only**, with similar sequences kept in the same fold. Every later experiment
+      calls this script. Convert `best_model_oof.py`, whose current early stopping scores the fold it fits.
+- [ ] Commit and push it. This is the first code that has to be reproducible for the thesis.
+- [ ] Run `/code-review high` on that commit. Fold-boundary leakage is exactly what it catches, and it can only
+      see committed code. Fix what it finds before any result depends on the pipeline.
 - [ ] Writing: **Data chapter** (phage display, the four washes, count filters, how the split was built).
 
 ## Week 3 (7-13 Dec): the main model
 
-- [ ] XGBoost for wash4 and COAM through the new pipeline. This is your headline result.
-- [ ] The binder classifiers, if week 1 showed they work.
+- [ ] XGBoost for wash4 and COAM through the pipeline. This is your headline result.
 - [ ] Nested out-of-fold run to confirm or correct the R² of 0.273. You flagged this yourself on 24 June.
+- [ ] The binder classifiers, if week 1 showed they work without `Y1` and `pep_ID`.
+- [ ] Keep every `.out` file and job ID. On a cluster the SLURM logs are your lab notebook: they record which
+      code, which data and which settings produced each number, which is what you will need in January.
+- [ ] If a run exceeds the 4-hour `lrd_all_serial` walltime, split it into one job per fold or per feature mode
+      (a SLURM array) rather than moving to a paid partition. 200 trees took 5.4 s on 8 cores, so this should
+      have plenty of headroom.
 - [ ] Writing: **Methods chapter** (features, sequential hazard model, weighting, cross-validation).
 
 ## Week 4 (14-20 Dec): the comparison models

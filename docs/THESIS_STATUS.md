@@ -395,18 +395,34 @@ slices of true wash4:
 
 Mean under-prediction on the top 5%: 0.18 to 0.21. True mean retention there is 0.585, predicted 0.37 to 0.41.
 
-**The interpretation.** Every architecture and every feature representation collapses toward the mean, and
-fails hardest on precisely the strong binders the project exists to identify. Note the inverse relation between
-train R² and extreme-value performance: the better a model fits training data, the worse it predicts the top
-5%. This is regression to the mean under a heavily skewed target, not a bug in any one model.
+**Important correction, 26 November.** Do not report these tail R² values as a scientific finding on their own.
+Slicing by *true* value guarantees a collapse even for a good model, for two reasons: the slice has almost no
+variance left for R² to explain, and label noise means the selected points are biased upward, so any predictor
+appears to under-predict them. This is the winner's-curse effect, not a property of molybdenum binding.
 
-Together with the 24 June count-quartile table (R² 0.19 at the lowest read counts, 0.42 at the highest), this
-is the core argument of the Results chapter: **wash4 is predictable in the bulk and unpredictable in the tail,
-for reasons that are a property of the assay and the label distribution rather than of the model family.**
+Measured, not argued: a synthetic dataset with a known clean signal, run through `hpc/pipeline.py`, scores
+overall R² 0.59 and **-6.2 on its own top 5%**, with 0.11 under-prediction. Same shape as the table above, with
+no ceiling anywhere in the data-generating process.
 
-Remedies worth one experiment each: train on logit or rank-transformed wash4, weight the loss by true
-retention, or reframe as "is this peptide in the top decile?" (the July CNN classifier already reaches
-AUC 0.80 at that task, which is the same question asked in a form the data can answer).
+What the table does support is a **comparison between the four models**, which is fair because all four were
+scored the same way. What it cannot support is "the tail is unlearnable".
+
+**Ask the question the thesis actually asks instead.** Not "how accurate is the prediction for peptides that
+turned out strong?" but "if I synthesise the k peptides the model ranks highest, how many are strong?" That
+selects on the prediction, not on the noisy label, and it is the decision a peptide designer makes. On the same
+synthetic run, the model scoring -6.2 by tail R² delivers **5.2x enrichment at k=50**: 52% of its top picks are
+truly in the top decile, against 10% by chance. `pipeline.py` now reports precision@k and enrichment alongside
+the tail table for exactly this reason.
+
+So the honest framing for the Results chapter is narrower and still worth writing: *point prediction of wash4
+degrades in the tail and all four model families degrade alike, so ranking and enrichment, not R², are the
+right success criteria for peptide selection.* The July CNN classifier (AUC 0.80 for top-decile membership)
+already supports that framing, and the 24 June count-quartile table (R² 0.19 at the lowest read counts, 0.42 at
+the highest) remains valid evidence of label-quality limits, because it slices on read count rather than on the
+target.
+
+Other remedies worth one experiment each: train on logit or rank-transformed wash4, or weight the loss by true
+retention.
 
 The engineered-feature list in this notebook is also worth reusing: 33 compact descriptors built around
 aromatic and cysteine chemistry (pi_density, local_polarizability_patch, CC_contact_score, terminal_WC_score,
@@ -593,10 +609,11 @@ table at the top of this document. **Work stopped here.**
 
 The R² of about 0.98 from 23 March was never reproduced. Do not cite it.
 
-**The strongest finding is not in this table.** Across four unrelated models, R² on the top 5% of true wash4
-ranges from -9.4 to -12.3, with strong binders under-predicted by about 0.2. See the June ceiling section.
-Reported honestly, that is a result, not a failure: it says the tail of this assay is not learnable from
-sequence with the current labels, and it justifies reframing the task as ranking or classification.
+**One more result sits outside this table.** Across four unrelated models, R² on the top 5% of true wash4
+ranges from -9.4 to -12.3, with strong binders under-predicted by about 0.2 (June ceiling section). Treat it as
+a comparison between models, not as proof that the tail is unlearnable: the same collapse appears on synthetic
+data with a clean signal, because slicing on the true value is self-selecting. The defensible version of the
+claim is that **ranking and enrichment, not R², are the right success criteria** for choosing peptides.
 
 ## Problems found
 
