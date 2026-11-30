@@ -64,14 +64,24 @@ df = pd.read_parquet(train_path)
 print(f"shape  : {df.shape[0]:,} rows x {df.shape[1]:,} columns  ({time.time() - t0:.1f}s)")
 
 TARGET = "wash4"
-# Same exclusions as the rest of the project. Y1 and pep_ID are in here
-# on purpose: Y1 is wash1 > 0.7, and pep_ID leaks the train/test origin.
-EXCLUDE = {
-    "pep_ID", "peptide", "total", "coam", "Y1", "Y2", "Y3",
-    "wash1", "wash2", "wash3", "wash4",
-    "Unnamed: 0", "Unnamed: 9", "tot_wash", "len_pep_12", "total>0",
-    "R1_true", "R2_true", "h1_true", "h2_true", "h3_true",
-}
+# Taken from pipeline.py so the two lists cannot drift apart: a second hand-typed
+# copy of this set is what invalidated the July classifiers. Y1 and pep_ID are in
+# it on purpose, Y1 being wash1 > 0.7 and pep_ID having a different range in train
+# and test. pipeline.py sits next to this file in $WORK, and it is imported only
+# here, after the numpy/pandas check above, so a missing library still reports
+# cleanly rather than dying on the import.
+try:
+    from pipeline import LEAK_COLUMNS as EXCLUDE
+    print("exclusions: imported from pipeline.py")
+except Exception as exc:                                   # pragma: no cover
+    print(f"exclusions: pipeline.py not importable ({exc}); using the local copy")
+    EXCLUDE = {
+        "pep_ID", "peptide", "total", "coam", "Y1", "Y2", "Y3",
+        "wash1", "wash2", "wash3", "wash4",
+        "Unnamed: 0", "Unnamed: 0.1", "Unnamed: 9",
+        "tot_wash", "len_pep_12", "total>0",
+        "R1_true", "R2_true", "h1_true", "h2_true", "h3_true",
+    }
 
 if TARGET not in df.columns:
     sys.exit(f"FATAL: no '{TARGET}' column. Columns start: {list(df.columns)[:12]}")

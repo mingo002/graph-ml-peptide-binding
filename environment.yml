@@ -1,0 +1,30 @@
+# Local environment for smoke-testing hpc/pipeline.py before submitting to Leonardo.
+#
+# On Leonardo you do NOT need this. The SLURM scripts load the libraries with
+#   module load profile/deeplrn
+#   module load cineca-ai/4.3.0
+# which provides numpy, pandas, pyarrow, scikit-learn and xgboost.
+#
+# Recreate locally (from WSL, where miniconda3 lives):
+#   conda env create -f environment.yml
+#   conda activate thesis_env
+#
+# Rebuilt on 29 Nov 2026. The original thesis_env, and the ~/anaconda3 that held
+# it, were gone, so these are current versions rather than the ones used for the
+# results of spring 2026. They are also newer than Leonardo's cineca-ai/4.3.0, so
+# treat local numbers as a smoke test and quote cluster runs in the thesis.
+
+name: thesis_env
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - pandas==3.1.1
+      - pyarrow==26.0.1
+      - scikit-learn==1.9.1
+      - xgboost==3.2.0
